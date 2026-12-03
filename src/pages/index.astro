@@ -1,0 +1,335 @@
+
+---
+const skills = [
+  "Excel",
+  "Power BI",
+  "SQL",
+  "Python",
+  "AI Applications",
+  "Financial Analysis"
+];
+
+const projects = [
+  {
+    title: "Financial Dashboard",
+    category: "Excel · Financial Analysis",
+    description: "构建财务数据分析仪表盘，展示收入、成本、利润及现金流。",
+    status: "Planning"
+  },
+  {
+    title: "Business Intelligence",
+    category: "Power BI · Data Analytics",
+    description: "通过可视化方式分析企业经营数据，探索业务增长机会。",
+    status: "Planning"
+  },
+  {
+    title: "Financial Automation",
+    category: "Python · Automation",
+    description: "探索财务数据处理、Excel报表自动生成及重复工作自动化。",
+    status: "Planning"
+  },
+  {
+    title: "AI Productivity Tools",
+    category: "AI · Applications",
+    description: "尝试将AI应用于日常工作和企业效率提升。",
+    status: "Planning"
+  }
+];
+---
+
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="description" content="个人作品集，记录财务、数据分析与AI技术实践。" />
+  <title>My Personal Website</title>
+</head>
+
+<body>
+  <header class="nav">
+    <a class="logo" href="/">YOUR NAME.</a>
+    <nav>
+      <a href="#about">关于我</a>
+      <a href="#skills">技能</a>
+      <a href="#projects">作品</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">PERSONAL PORTFOLIO · 2026</p>
+      <h1>Finance <span>×</span> Data <span>×</span> AI</h1>
+      <h2>用数据和技术创造价值。</h2>
+      <p class="intro">
+        一个财务从业者向数据分析、AI应用与企业数字化转型的探索记录。
+        持续学习，持续实践，持续创造。
+      </p>
+      <div class="actions">
+        <a class="primary" href="#projects">查看我的作品 →</a>
+        <a class="secondary" href="#about">了解我</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <p class="eyebrow">01 / ABOUT ME</p>
+      <h2>关于我</h2>
+      <p>
+        我毕业于西北师范大学会计学专业，拥有财务工作背景。
+        目前正在探索财务、数据分析与人工智能的交叉领域。
+      </p>
+      <p>
+        我相信，技术的价值不仅在于掌握工具，
+        更在于利用工具解决真实问题。
+      </p>
+    </section>
+
+    <section id="skills" class="section">
+      <p class="eyebrow">02 / SKILLS</p>
+      <h2>技能与工具</h2>
+      <div class="tags">
+        {skills.map(skill => <span>{skill}</span>)}
+      </div>
+      <p class="note">
+        注：此处为学习方向，技能熟练程度以实际项目成果为准。
+      </p>
+    </section>
+
+    <section id="projects" class="section">
+      <p class="eyebrow">03 / SELECTED WORK</p>
+      <h2>项目作品</h2>
+      <div class="projects">
+        {projects.map(project => (
+          <article class="project">
+            <span class="status">{project.status}</span>
+            <h3>{project.title}</h3>
+            <p class="category">{project.category}</p>
+            <p>{project.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="blog" class="section">
+      <p class="eyebrow">04 / NOTES</p>
+      <h2>学习与思考</h2>
+      <p>
+        记录数据分析、AI技术、职业转型和个人成长。
+      </p>
+      <p class="note">博客栏目将在后续版本开放。</p>
+    </section>
+
+    <section id="contact" class="section">
+      <p class="eyebrow">05 / CONTACT</p>
+      <h2>保持联系</h2>
+      <p>欢迎交流、合作与项目讨论。</p>
+      <a href="mailto:your@email.com">your@email.com</a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 YOUR NAME. Built with Astro.
+  </footer>
+</body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+    line-height: 1.8;
+  }
+
+  .nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-weight: 800;
+    font-size: 20px;
+    color: #17283c;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 22px;
+  }
+
+  nav a {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .hero {
+    max-width: 1100px;
+    margin: 75px auto;
+    padding: 65px 24px;
+  }
+
+  .eyebrow {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 7vw, 70px);
+    letter-spacing: -3px;
+    line-height: 1.2;
+    margin: 25px 0;
+  }
+
+  .hero h1 span {
+    color: #2563eb;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .intro {
+    max-width: 600px;
+    color: #64748b;
+  }
+
+  .actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .actions a {
+    padding: 11px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+  }
+
+  .primary {
+    background: #1d4ed8;
+    color: white;
+  }
+
+  .secondary {
+    border: 1px solid #cbd5e1;
+    color: #334155;
+  }
+
+  .section {
+    max-width: 1052px;
+    margin: 50px auto;
+    padding: 55px 24px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .section h2 {
+    font-size: 30px;
+    margin-top: 10px;
+  }
+
+  .section > p:not(.eyebrow) {
+    max-width: 720px;
+    color: #64748b;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tags span {
+    background: #e8eef8;
+    color: #334155;
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-size: 14px;
+  }
+
+  .note {
+    color: #94a3b8 !important;
+    font-size: 13px;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .project {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .project h3 {
+    margin-bottom: 4px;
+  }
+
+  .project p {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .project .category {
+    color: #2563eb;
+  }
+
+  .status {
+    font-size: 11px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 5px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+    font-size: 13px;
+  }
+
+  @media (max-width: 650px) {
+    .nav {
+      align-items: flex-start;
+      gap: 14px;
+      flex-direction: column;
+    }
+
+    nav {
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero {
+      margin: 25px auto;
+      padding-top: 50px;
+    }
+
+    .projects {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
